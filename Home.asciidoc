@@ -1,12 +1,2 @@
 Welcome to the ppa wiki!
-1. Many compute nodes are used unnecessarily . This will make the message tree parsing again and again. Performance is impacted.
-
-2.Consecutive compute nodes are used . This makes stream to string .
-
-3. In subflows like HTTPCall, muliple compute nodes used , which can be avoided.
-
-4.In InputProcessing subflow, Database node used twice again consecutively , costly call .
-5.Execussive use of Filter node which could be avoided in GenerailFailture subflow .
-6. In the ExceptionLib/GenerailFailture  calling database in
-
-7.multiplce compute nodes used in DBCall.subflow, could be avoided. 
+1

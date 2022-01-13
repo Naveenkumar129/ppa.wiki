@@ -1,1 +1,17 @@
-test
+
+var converter = require('json-xml-converter');
+var hm = require('header-metadata');
+
+session.input.readAsXML(function (error, xml) {
+    if (error) {
+        session.reject("Document contains Invalid XML. Can not convert XML to JSON with Invalid XML.");
+    }else{
+        var xmlString = XML.stringify(xml);
+        var xmlDOM = XML.parse(xmlString);
+        console.debug("Converting XML to JSON");
+        var json = converter.toJSON("badgerfish", xmlDOM)
+        var headers = hm.current;
+        headers.set('Content-Type', 'application/json');
+        session.output.write(json);
+    }
+});
